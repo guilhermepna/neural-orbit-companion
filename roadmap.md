@@ -1,0 +1,1 @@
+- Roadmap: chat routes (/chat, /chat/$threadId), sidebar, visual panel UI, voice screen still to build.
