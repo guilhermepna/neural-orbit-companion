@@ -23,7 +23,8 @@ function noiseTexture(base: string, accent: string, bands = false) {
   const c = document.createElement("canvas");
   c.width = 256;
   c.height = 128;
-  const g = c.getContext("2d")!;
+  const g = c.getContext("2d");
+  if (!g) return new THREE.CanvasTexture(c);
   g.fillStyle = base;
   g.fillRect(0, 0, 256, 128);
   for (let i = 0; i < 400; i++) {
@@ -142,8 +143,8 @@ function buildAtom(scene: THREE.Scene): Built {
     pickables.push(m);
   }
   anchors.set("nucleus", () => new THREE.Vector3());
-  anchors.set("proton", () => nucleus.children[0]!.getWorldPosition(new THREE.Vector3()));
-  anchors.set("neutron", () => nucleus.children[1]!.getWorldPosition(new THREE.Vector3()));
+  anchors.set("proton", () => nucleus.children[0]?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3());
+  anchors.set("neutron", () => nucleus.children[1]?.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3());
 
   const electrons: { mesh: THREE.Mesh; radius: number; speed: number; phase: number; tilt: THREE.Object3D }[] = [];
   const shells = [
@@ -168,7 +169,7 @@ function buildAtom(scene: THREE.Scene): Built {
       electrons.push({ mesh: e, radius: s.r, speed: 1.6 / s.r, phase: (k / s.n) * Math.PI * 2, tilt });
     }
   }
-  anchors.set("electron", () => electrons[0]!.mesh.getWorldPosition(new THREE.Vector3()));
+  anchors.set("electron", () => electrons[0]?.mesh.getWorldPosition(new THREE.Vector3()) ?? new THREE.Vector3());
   let t = 0;
   return {
     anchors,
@@ -234,6 +235,7 @@ export function mountScene(
     const w = container.clientWidth || 1;
     const h = container.clientHeight || 1;
     camera.aspect = w / h;
+    camera.position.copy(built.cameraStart).multiplyScalar(Math.max(1, h / w));
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   };

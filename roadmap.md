@@ -1,1 +1,5 @@
-- Roadmap: chat routes (/chat, /chat/$threadId), sidebar, visual panel UI, voice screen still to build.
+- [ ] Restore compatible chat controls and AI streaming.
+- [ ] Complete chat, history, search, tools, library, files and settings.
+- [ ] Connect expandable interactive visual explanations.
+- [ ] Complete voice conversation and transfer to chat.
+- [ ] Verify routes, real replies, visual scenes and requested screen sizes.

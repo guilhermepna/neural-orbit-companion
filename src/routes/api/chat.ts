@@ -68,10 +68,13 @@ export const Route = createFileRoute("/api/chat")({
         const stream = new ReadableStream<Uint8Array>({
           async start(controller) {
             try {
-              const events = await streamResponse(
-                { model, instructions: instructions(body.mode, body.preferVisual), input, stream: true },
-                { signal: request.signal },
-              );
+              const payload = { instructions: instructions(body.mode, body.preferVisual), input };
+              const options = { signal: request.signal };
+              const events = model === "openai/gpt-6-sol"
+                ? await streamResponse({ ...payload, model: "openai/gpt-6-sol" }, options)
+                : model === "openai/gpt-6-luna"
+                  ? await streamResponse({ ...payload, model: "openai/gpt-6-luna" }, options)
+                  : await streamResponse({ ...payload, model: "openai/gpt-6-astra" }, options);
               for await (const ev of events) {
                 if (ev.type === "response.output_text.delta") controller.enqueue(encoder.encode(ev.delta));
               }

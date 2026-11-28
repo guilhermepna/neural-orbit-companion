@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Keep the chat shell in the `/chat` layout with an unconditional Outlet; leaf routes own their screen and metadata so navigation stays consistent.
+- Keep conversations and preferences in the shared Zustand browser store, rehydrated after mount; the brief explicitly requires local-only history.
+- Use managed Three.js canvases for the supplied GLSL orb and scientific scenes, mounted in effects with complete disposal; preserve the artifact rather than replacing its shaders.
+- Keep scene definitions and validated visual commands in pure TypeScript, with the renderer separate from the panel UI; malformed assistant output must never mount unknown scenes.
+- Keep browser recognition, microphone metering and synthesis behind voice adapters; one session controller coordinates lifecycle and retains the thread when switching to text.
+- Keep AI calls on the server and branch on literal model IDs so the generated model-specific contracts remain enforced.

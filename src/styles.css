@@ -133,6 +133,8 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
+    margin: 0;
+    letter-spacing: 0;
   }
 }
 
@@ -152,4 +154,14 @@
   background-image: linear-gradient(90deg, var(--orb-core), var(--orb-cyan), var(--orb-blue));
   background-clip: text;
   color: transparent;
+}
+
+.jarvis-shimmer {
+  color: var(--muted-foreground);
+  animation: jarvis-thinking var(--shimmer-duration, 2s) ease-in-out infinite;
+}
+@keyframes jarvis-thinking { 50% { opacity: .45; } }
+[data-streamdown] { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
