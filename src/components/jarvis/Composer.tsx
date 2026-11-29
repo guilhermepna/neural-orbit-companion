@@ -211,7 +211,7 @@ function ComposerInner({ onSubmit, status = "ready", onStop, placeholder, classN
               {JARVIS_MODELS.map((m) => (
                 <PromptInputSelectItem key={m.id} value={m.id}>
                   <span className="font-medium">{m.label}</span>
-                  <span className="ml-2 text-xs text-muted-foreground">{m.hint}</span>
+                  <span className="ml-2 hidden text-xs text-muted-foreground sm:inline">{m.hint}</span>
                 </PromptInputSelectItem>
               ))}
             </PromptInputSelectContent>

@@ -1,3 +1,4 @@
+- [x] Light blue SaaS background across all three screens (user chose the airy light look).
 - [ ] Restore compatible chat controls and AI streaming.
 - [ ] Complete chat, history, search, tools, library, files and settings.
 - [ ] Connect expandable interactive visual explanations.

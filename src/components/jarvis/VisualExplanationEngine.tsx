@@ -52,7 +52,7 @@ export function VisualExplanationEngine({ command }: { command: VisualCommand })
   const [expanded, setExpanded] = useState(false);
   const scene = getScene(command.scene);
   if (!scene) return null;
-  return <section className="my-4 w-full overflow-hidden rounded-lg border border-primary/25 bg-space/50" aria-label="Explicação visual">
+  return <section className="my-4 w-full overflow-hidden rounded-lg border border-primary/25 bg-space/90" aria-label="Explicação visual">
     <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-2">
       <div className="min-w-0"><p className="text-[10px] font-semibold text-primary">JARVIS · VISUAL</p><h3 className="truncate text-sm font-semibold">{command.title ?? scene.title}</h3></div>
       <div className="flex"><Button variant="ghost" size="icon" title="Expandir visualização" aria-label="Expandir visualização" onClick={() => setExpanded(true)}><Maximize2 /></Button><Button variant="ghost" size="icon" title={collapsed ? "Mostrar visualização" : "Recolher visualização"} aria-label={collapsed ? "Mostrar visualização" : "Recolher visualização"} onClick={() => setCollapsed(!collapsed)}>{collapsed ? <ChevronDown /> : <ChevronUp />}</Button></div>

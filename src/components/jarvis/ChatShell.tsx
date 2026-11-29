@@ -8,6 +8,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { OrbControls } from "./OrbControls";
 import { JarvisMark } from "./JarvisMark";
+import { SaasBackground } from "./SaasBackground";
 import { useJarvis, type Thread } from "@/lib/jarvis-store";
 import { cn } from "@/lib/utils";
 
@@ -51,10 +52,11 @@ export function ChatShell() {
     </div>
     <div className="border-t border-sidebar-border p-3"><Button variant="ghost" className="w-full justify-start gap-3 text-xs text-muted-foreground" onClick={() => setSettings(true)}><Settings />Configurações</Button><div className="mt-2 flex items-center gap-3 px-3 py-2"><span className="flex size-8 items-center justify-center rounded-full bg-secondary text-xs font-semibold text-primary">AG</span><div><p className="text-xs font-medium">Antony Gabriel</p><p className="mt-0.5 text-[10px] text-muted-foreground">Espaço pessoal</p></div><ChevronRight className="ml-auto size-3 text-muted-foreground" /></div></div>
   </div>;
-  return <div className="flex h-dvh overflow-hidden bg-background">
-    <aside aria-label="Barra lateral" className={cn("hidden shrink-0 border-r border-sidebar-border lg:block", collapsed ? "w-16" : "w-64")}>{collapsed ? <div className="flex h-full flex-col items-center gap-5 py-6"><Button variant="ghost" size="icon" title="Expandir barra lateral" aria-label="Expandir barra lateral" onClick={() => setCollapsed(false)}><PanelLeftOpen /></Button><Button asChild variant="ghost" size="icon" title="Nova conversa"><Link to="/chat"><Plus /></Link></Button><Button asChild variant="ghost" size="icon" title="Página principal"><Link to="/"><Home /></Link></Button><Button variant="ghost" size="icon" title="Configurações" aria-label="Configurações" onClick={() => setSettings(true)} className="mt-auto"><Settings /></Button></div> : sidebar}</aside>
+  return <div className="relative flex h-dvh overflow-hidden bg-background">
+    <SaasBackground />
+    <aside aria-label="Barra lateral" className={cn("relative z-10 hidden shrink-0 border-r border-sidebar-border lg:block", collapsed ? "w-16" : "w-64")}>{collapsed ? <div className="flex h-full flex-col items-center gap-5 py-6"><Button variant="ghost" size="icon" title="Expandir barra lateral" aria-label="Expandir barra lateral" onClick={() => setCollapsed(false)}><PanelLeftOpen /></Button><Button asChild variant="ghost" size="icon" title="Nova conversa"><Link to="/chat"><Plus /></Link></Button><Button asChild variant="ghost" size="icon" title="Página principal"><Link to="/"><Home /></Link></Button><Button variant="ghost" size="icon" title="Configurações" aria-label="Configurações" onClick={() => setSettings(true)} className="mt-auto"><Settings /></Button></div> : sidebar}</aside>
     <Sheet open={drawer} onOpenChange={setDrawer}><SheetContent side="left" className="w-72 p-0 sm:max-w-72"><SheetTitle className="sr-only">Conversas do JARVIS</SheetTitle><SheetDescription className="sr-only">Histórico e ferramentas</SheetDescription>{sidebar}</SheetContent></Sheet>
-    <div className="flex min-w-0 flex-1 flex-col"><header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-4 sm:px-7">
+    <div className="relative z-10 flex min-w-0 flex-1 flex-col"><header className="flex h-16 shrink-0 items-center justify-between gap-2 border-b border-border/60 px-4 sm:px-7">
       <div className="flex min-w-0 items-center gap-3"><Button variant="ghost" size="icon" aria-label="Abrir barra lateral" title="Abrir barra lateral" className="lg:hidden" onClick={() => setDrawer(true)}><PanelLeftOpen /></Button><span className="text-sm font-semibold">JARVIS <span className="hidden font-normal text-muted-foreground sm:inline">/ Assistente Neural</span></span></div>
       <div className="flex items-center gap-3"><span className="hidden items-center gap-1.5 text-[10px] text-muted-foreground sm:flex"><span className="size-1.5 rounded-full bg-primary" />Núcleo ativo</span><Button asChild variant="outline" size="sm" className="gap-2 rounded-full border-primary/20 text-xs"><Link to="/voice"><AudioLines />Modo Voz</Link></Button></div>
     </header><Outlet /></div>

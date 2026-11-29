@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { AudioLines, MessageSquareText } from "lucide-react";
 import { AmbientGlow, NeuralOrb } from "@/components/jarvis/NeuralOrb";
+import { SaasBackground } from "@/components/jarvis/SaasBackground";
 import { OrbControls } from "@/components/jarvis/OrbControls";
 import { useJarvis } from "@/lib/jarvis-store";
 
@@ -38,6 +39,7 @@ function Home() {
 
   return (
     <main className="relative h-dvh w-full overflow-hidden bg-background select-none">
+      <SaasBackground />
       <AmbientGlow />
       <NeuralOrb variant="hero" speed={speed} sparkles={sparkles} resetSignal={reset} className="absolute inset-0" />
 

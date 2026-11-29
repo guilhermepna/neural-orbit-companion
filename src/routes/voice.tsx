@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, AudioLines, MessageSquareText, Mic, MicOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { AmbientGlow, NeuralOrb } from "@/components/jarvis/NeuralOrb";
+import { SaasBackground } from "@/components/jarvis/SaasBackground";
 import { useVoiceSession } from "@/lib/voice/use-voice-session";
 import { useJarvis } from "@/lib/jarvis-store";
 export const Route = createFileRoute("/voice")({
@@ -14,7 +15,7 @@ function VoicePage() {
   const sparkles = useJarvis((s) => s.orbSparkles);
   const labels = { idle: "Pronto para ouvir", listening: "Ouvindo...", thinking: "Processando...", speaking: "JARVIS falando..." };
   return <main className="relative flex h-dvh flex-col overflow-hidden bg-background">
-    <AmbientGlow /><NeuralOrb variant="voice" state={voice.state} levelRef={voice.levelRef} speed={speed} sparkles={sparkles} className="absolute inset-0" />
+    <SaasBackground /><AmbientGlow /><NeuralOrb variant="voice" state={voice.state} levelRef={voice.levelRef} speed={speed} sparkles={sparkles} className="absolute inset-0" />
     <header className="relative z-10 flex items-center justify-between px-4 py-5 sm:px-7"><Button asChild variant="ghost" size="icon" title="Voltar" aria-label="Voltar"><Link to="/"><ArrowLeft /></Link></Button><span className="text-sm font-semibold">JARVIS <span className="font-normal text-muted-foreground">/ Voz</span></span><AudioLines className="size-5 text-primary" /></header>
     <div className="pointer-events-none relative z-10 mt-2 text-center"><p className="text-[10px] font-semibold text-primary">CONVERSA POR VOZ</p><h1 className="mt-3 text-2xl font-medium" aria-live="polite">{labels[voice.state]}</h1></div>
     <div className="relative z-10 mt-auto flex flex-col items-center px-5 pb-7"><div className="mb-6 max-h-36 w-full max-w-xl overflow-y-auto text-center" aria-live="polite">{voice.error && <p role="alert" className="glass rounded-lg p-3 text-sm text-destructive">{voice.error}</p>}{voice.transcript && <p className="mb-3 text-sm text-muted-foreground">“{voice.transcript}”</p>}{voice.reply && <p className="text-sm leading-relaxed text-foreground">{voice.reply}</p>}</div>
