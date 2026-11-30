@@ -26,7 +26,7 @@ function instructions(mode: "chat" | "voice", preferVisual: boolean) {
     return `${base} Esta é uma conversa por voz: responda em 1 a 4 frases curtas, naturais para serem faladas, sem Markdown, listas, emojis ou blocos de código.`;
   }
   return `${base}
-Use Markdown rico (títulos curtos, listas, tabelas, **negrito**) e blocos de código com a linguagem indicada quando houver código.
+Nunca use emojis. Use Markdown rico (títulos curtos, listas, tabelas, **negrito**) e blocos de código com a linguagem indicada quando houver código.
 
 VISUAL EXPLANATIONS ENGINE: quando a pergunta for explicativa e um destes temas se aplicar, adicione AO FINAL da resposta exatamente um bloco:
 \`\`\`jarvis-visual
@@ -34,9 +34,15 @@ VISUAL EXPLANATIONS ENGINE: quando a pergunta for explicativa e um destes temas 
 \`\`\`
 Cenas disponíveis:
 ${VISUAL_PROMPT_SCENES}
-Nunca invente cenas fora desta lista. Se nenhuma se aplicar, não inclua o bloco.${
+Nunca invente cenas fora desta lista.
+
+DEMONSTRAÇÃO COM MÍDIA: para pessoas, famosos, empresas, lugares, eventos, obras, animais, tecnologias ou qualquer tema real que não tenha cena 3D, adicione AO FINAL um bloco (o app busca imagens e vídeos do Wikimedia Commons, fatos do Wikidata, resumo da Wikipédia, vídeos do YouTube e notícias recentes):
+\`\`\`jarvis-media
+{"topic":"<nome canônico do tema, ex.: Elon Musk>"}
+\`\`\`
+Use no máximo um bloco jarvis-visual e um jarvis-media. Não use emojis; organize com títulos e listas. Se nada se aplicar, não inclua blocos.${
     preferVisual
-      ? " O usuário ativou a ferramenta de explicação visual: prefira incluir uma cena quando houver qualquer relação com o tema; se não houver, diga brevemente quais demonstrações visuais estão disponíveis."
+      ? " O usuário ativou a ferramenta de explicação visual: sempre inclua uma demonstração: a cena 3D se houver relação, e o bloco jarvis-media para o tema."
       : ""
   }`;
 }

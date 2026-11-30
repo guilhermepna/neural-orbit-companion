@@ -13,6 +13,8 @@ import { JarvisMark } from "./JarvisMark";
 import { SHORTCUTS } from "@/lib/jarvis-shortcuts";
 import { useJarvis, type ChatMessage, type SendOptions } from "@/lib/jarvis-store";
 import { extractVisualCommand } from "@/lib/visual/registry";
+import { extractMediaCommand } from "@/lib/media/command";
+import { MediaExplanation } from "./MediaExplanation";
 import { useTts } from "@/lib/voice/use-tts";
 
 const ICONS = { search: Search, idea: Lightbulb, code: Code2, book: BookOpen, file: FileText, visual: Boxes };
@@ -22,10 +24,12 @@ export function ShortcutGrid({ onSelect }: { onSelect: (text: string, visual: bo
 }
 
 function Reply({ message, busy, last, onRegenerate }: { message: ChatMessage; busy: boolean; last: boolean; onRegenerate: () => void }) {
-  const { markdown, command } = extractVisualCommand(message.content);
+  const visual = extractVisualCommand(message.content);
+  const { markdown, media } = extractMediaCommand(visual.markdown);
+  const command = visual.command;
   const tts = useTts();
   const copy = async () => { try { await navigator.clipboard.writeText(markdown); toast.success("Resposta copiada."); } catch { toast.error("Não foi possível copiar a resposta."); } };
-  return <Message from="assistant" className="max-w-full"><div className="mb-1 flex items-center gap-2"><JarvisMark className="size-5" /><span className="text-xs font-semibold">JARVIS</span></div><MessageContent className="w-full overflow-visible leading-7"><MessageResponse isAnimating={busy}>{markdown}</MessageResponse>{!message.content && !message.error && <Shimmer>JARVIS está processando...</Shimmer>}{command && <VisualExplanationEngine command={command} />}{message.error && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{message.error}</p>}</MessageContent>
+  return <Message from="assistant" className="max-w-full"><div className="mb-1 flex items-center gap-2"><JarvisMark className="size-5" /><span className="text-xs font-semibold">JARVIS</span></div><MessageContent className="w-full overflow-visible leading-7"><MessageResponse isAnimating={busy}>{markdown}</MessageResponse>{!message.content && !message.error && <Shimmer>JARVIS está processando...</Shimmer>}{media && <MediaExplanation command={media} />}{command && <VisualExplanationEngine command={command} />}{message.error && <p role="alert" className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive">{message.error}</p>}</MessageContent>
     {(!busy || markdown) && <MessageActions><MessageAction tooltip="Copiar resposta" onClick={copy} disabled={!markdown}><Copy /></MessageAction><MessageAction tooltip={tts.speakingId === message.id ? "Parar áudio" : "Ouvir resposta"} onClick={() => { if (!tts.toggle(message.id, markdown)) toast.error("Áudio não está disponível neste navegador."); }} disabled={!markdown}>{tts.speakingId === message.id ? <VolumeX /> : <Volume2 />}</MessageAction>{last && <MessageAction tooltip="Gerar novamente" onClick={onRegenerate} disabled={busy}><RotateCcw /></MessageAction>}</MessageActions>}
   </Message>;
 }

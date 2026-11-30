@@ -177,7 +177,7 @@ export const useJarvis = create<JarvisState>()(
           const isFirst = thread.messages.length === 0;
           patchThread(id, (t) => ({
             ...t,
-            title: isFirst ? (t.source === "voice" ? `🎙 ${titleFrom(text)}` : titleFrom(text || options.attachments?.[0]?.name || "")) : t.title,
+            title: isFirst ? (t.source === "voice" ? titleFrom(text) : titleFrom(text || options.attachments?.[0]?.name || "")) : t.title,
             messages: [...t.messages, userMsg],
             updatedAt: Date.now(),
           }));

@@ -22,3 +22,18 @@ describe("visual command validation", () => {
     expect(r.command).toBeNull();
   });
 });
+
+import { extractMediaCommand, validateMediaCommand } from "@/lib/media/command";
+describe("media command validation", () => {
+  it("accepts a topic and strips the block", () => {
+    const r = extractMediaCommand('Resposta\n```jarvis-media\n{"topic":"Elon Musk"}\n```');
+    expect(r).toEqual({ markdown: "Resposta", media: { topic: "Elon Musk" } });
+  });
+  it("rejects empty or non-string topics", () => {
+    expect(validateMediaCommand({ topic: " " })).toBeNull();
+    expect(validateMediaCommand({ topic: 42 })).toBeNull();
+  });
+  it("hides a partially streamed media block", () => {
+    expect(extractMediaCommand('Oi\n```jarvis-media\n{"to').media).toBeNull();
+  });
+});
